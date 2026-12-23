@@ -1,0 +1,19 @@
+Forgotten Games Launcher License
+Copyright (c) 2026 zhiftyDK. All rights reserved.
+
+You may:
+- Download and use the launcher from the official releases.
+- Read, build and modify the source code for your own use.
+- Fork this repository on GitHub to suggest changes through pull requests.
+
+You may not:
+- Distribute or sell the launcher or modified versions of it, as source
+  code or as a built program.
+
+If you send a contribution, you allow zhiftyDK to use and distribute it
+as part of the launcher.
+
+Third-party components are covered by their own licenses, not this one.
+Game titles and cover art belong to their respective owners.
+
+The software is provided "as is", without warranty of any kind.
