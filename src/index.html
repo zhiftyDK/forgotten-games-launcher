@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forgotten Games Launcher</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <nav id="drawer">
+    <header>
+      <img src="logo.svg" alt="" class="logo">
+      <span class="brand"><strong>Forgotten Games</strong>Launcher</span>
+      <button id="menu" type="button" aria-label="Toggle menu" aria-controls="drawer" aria-expanded="true">☰</button>
+    </header>
+    <div id="nav">
+      <button id="home" type="button">Library</button>
+      <div id="nav-discs"></div>
+      <div id="installed" hidden>
+        <h3>Installed</h3>
+        <div id="nav-installed"></div>
+      </div>
+    </div>
+    <button id="website" type="button">Forgotten Games website ↗</button>
+  </nav>
+
+  <div id="content">
+  <main id="library">
+    <section id="inserted" class="banner" hidden>
+      <img id="banner-cover" alt="">
+      <div>
+        <p class="eyebrow">Disc inserted</p>
+        <h2 id="banner-title"></h2>
+        <p id="banner-note"></p>
+        <button id="banner-open" type="button" class="primary"></button>
+      </div>
+    </section>
+    <section id="nodisc" class="banner empty">
+      <img src="logo.svg" alt="" class="logo">
+      <div>
+        <h2>Insert a game disc</h2>
+        <p>Use a CD, DVD or mounted ISO. It shows up here by itself.</p>
+      </div>
+    </section>
+    <h1>Supported games</h1>
+    <div id="grid" class="grid"></div>
+    <p id="error" hidden></p>
+  </main>
+
+  <main id="game" hidden>
+    <button id="back" type="button">← Library</button>
+    <div class="detail">
+      <img id="cover" alt="">
+      <div>
+        <h2 id="title"></h2>
+        <button id="action" type="button" class="primary" hidden></button>
+        <p id="status" role="status"></p>
+        <p id="hint" hidden></p>
+        <button id="locate" type="button" class="link" hidden>Already installed? Locate it</button>
+        <button id="uninstall" type="button" class="link" hidden>Uninstall</button>
+        <fieldset id="settings">
+          <legend>Settings</legend>
+          <label class="option"><input id="safeDiscLoader" type="checkbox"><span><strong>Copy protection fix</strong><small>SafeDiscLoader2</small></span></label>
+          <div id="fullscreen">
+            <p>Fullscreen</p>
+            <label class="option"><input type="radio" name="fullscreen" value="aspect"><span><strong>Aspect</strong><small>Black bars, keeps the picture's shape</small></span></label>
+            <label class="option"><input type="radio" name="fullscreen" value="stretch"><span><strong>Stretch</strong><small>Changes the screen resolution</small></span></label>
+            <label class="option"><input type="radio" name="fullscreen" value="native"><span><strong>Native</strong><small>The game on its own</small></span></label>
+          </div>
+        </fieldset>
+      </div>
+    </div>
+  </main>
+  </div>
+</body>
+</html>

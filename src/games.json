@@ -1,0 +1,93 @@
+[
+  {
+    "id": "hotel-skrottenborg",
+    "title": "Pixeline – Hotel Skrottenborg",
+    "cover": "covers/hotel-skrottenborg.jpg",
+    "releases": [
+      {
+        "exe": "Pixeline - Hotel Skrottenborg/Pixeline - Hotel skrottenborg.exe",
+        "sha256": [
+          "D515F0683B4763B34F7C5AF86D38DC1AB91FDF8A352A0A4F21D6C88E61F5ACA3"
+        ],
+        "installer": "Installer Pixeline.exe"
+      }
+    ],
+    "fixes": {
+      "safeDiscLoader": true
+    },
+    "launchHint": null,
+    "fullscreen": "aspect"
+  },
+  {
+    "id": "i-pixieland",
+    "title": "Pixeline – i Pixieland",
+    "cover": "covers/i-pixieland.jpg",
+    "releases": [
+      {
+        "exe": "Pixeline i Pixieland/Pixeline i Pixieland.exe",
+        "sha256": [
+          "F3815BDF162FBA34B702333D59458AA3A7DD9252E31E6C43C58F6FDC395801D3"
+        ],
+        "installer": "Install.exe"
+      }
+    ],
+    "fixes": {
+      "safeDiscLoader": true
+    },
+    "launchHint": "Click “Yes” when the game asks about changing the resolution."
+  },
+  {
+    "id": "magi-i-pixieland",
+    "title": "Pixeline – Magi i Pixieland",
+    "cover": "covers/magi-i-pixieland.jpg",
+    "releases": [
+      {
+        "exe": "Pixeline - Magi i Pixieland/Pixeline - Magi i Pixieland.exe",
+        "sha256": [
+          "33B0740716EA4D64BCBED62D3486F7A5A2D90934F60245A75B29A9510FCDF6D8"
+        ],
+        "installer": "Install.exe"
+      }
+    ],
+    "fixes": {
+      "safeDiscLoader": true
+    },
+    "launchHint": "Click “Yes” when the game asks about changing the resolution."
+  },
+  {
+    "id": "vikingerne",
+    "title": "Pixeline – Vikingerne: Kongekampen",
+    "cover": "covers/vikingerne.jpg",
+    "releases": [
+      {
+        "exe": "Pixeline - Vikingerne/Pixeline - Vikingerne.exe",
+        "sha256": [
+          "33D1557F9F3CFA5EFDF007DAF66AE1CA02F4527C23D24BA55401D4A54C085F62"
+        ],
+        "installer": "Installer Pixeline.exe"
+      }
+    ],
+    "fixes": {
+      "safeDiscLoader": true
+    },
+    "launchHint": "Click “Yes” when the game asks about changing the resolution."
+  },
+  {
+    "id": "drager-over-pixieland",
+    "title": "Pixeline – Drager over Pixieland",
+    "cover": "covers/drager-over-pixieland.png",
+    "releases": [
+      {
+        "exe": "Pixeline - Drager/Pixeline - Drager over Pixieland.exe",
+        "sha256": [
+          "08453B726A4450AA07E9BA9BAE1565C2F98B838598477628312586897931B7CC"
+        ],
+        "installer": "Installer Pixeline.exe"
+      }
+    ],
+    "fixes": {
+      "safeDiscLoader": true
+    },
+    "launchHint": "Click “Yes” when the game asks about changing the resolution."
+  }
+]
