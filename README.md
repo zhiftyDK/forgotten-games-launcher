@@ -2,7 +2,7 @@
 
 A simple launcher for old CD games on Windows 10 and 11. Insert a disc or mount an ISO, and the launcher finds the game, installs it and starts it with the fixes it needs.
 
-![Forgotten Games Launcher](r2.png)
+![Forgotten Games Launcher](r2.jpg)
 
 Download Latest: [https://github.com/zhiftyDK/forgotten-games-launcher/releases/latest](https://github.com/zhiftyDK/forgotten-games-launcher/releases/latest)
 
