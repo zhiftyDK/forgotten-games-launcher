@@ -12,7 +12,6 @@
     <header>
       <img src="logo.svg" alt="" class="logo">
       <span class="brand"><strong>Forgotten Games</strong>Launcher</span>
-      <button id="menu" type="button" aria-label="Toggle menu" aria-controls="drawer" aria-expanded="true">☰</button>
     </header>
     <div id="nav">
       <button id="home" type="button">Library</button>
@@ -34,6 +33,10 @@
         <h2 id="banner-title"></h2>
         <p id="banner-note"></p>
         <button id="banner-open" type="button" class="primary"></button>
+        <p class="links">
+          <button id="banner-installer" type="button" class="link">Choose another installer</button>
+          <button id="banner-add" type="button" class="link">Already installed? Choose the game file</button>
+        </p>
       </div>
     </section>
     <section id="nodisc" class="banner empty">
@@ -43,34 +46,65 @@
         <p>Use a CD, DVD or mounted ISO. It shows up here by itself.</p>
       </div>
     </section>
-    <h1>Supported games</h1>
+    <h1>Your games</h1>
     <div id="grid" class="grid"></div>
-    <p id="error" hidden></p>
+    <p id="nogames" class="muted" hidden>No games yet. Insert a game disc to add your first one.</p>
+    <p id="error" role="alert" hidden></p>
   </main>
 
   <main id="game" hidden>
-    <button id="back" type="button">← Library</button>
+    <button id="back" type="button" class="back">← Library</button>
     <div class="detail">
       <img id="cover" alt="">
       <div>
         <h2 id="title"></h2>
-        <button id="action" type="button" class="primary" hidden></button>
+        <button id="action" type="button" class="primary"></button>
         <p id="status" role="status"></p>
-        <p id="hint" hidden></p>
-        <button id="locate" type="button" class="link" hidden>Already installed? Locate it</button>
-        <button id="uninstall" type="button" class="link" hidden>Uninstall</button>
-        <fieldset id="settings">
-          <legend>Settings</legend>
-          <label class="option"><input id="safeDiscLoader" type="checkbox"><span><strong>Copy protection fix</strong><small>SafeDiscLoader2</small></span></label>
-          <div id="fullscreen">
-            <p>Fullscreen</p>
-            <label class="option"><input type="radio" name="fullscreen" value="aspect"><span><strong>Aspect</strong><small>Black bars, keeps the picture's shape</small></span></label>
-            <label class="option"><input type="radio" name="fullscreen" value="stretch"><span><strong>Stretch</strong><small>Changes the screen resolution</small></span></label>
-            <label class="option"><input type="radio" name="fullscreen" value="native"><span><strong>Native</strong><small>The game on its own</small></span></label>
-          </div>
-        </fieldset>
+        <button id="edit" type="button" class="link">Edit</button>
+        <button id="uninstall" type="button" class="link">Uninstall</button>
+        <button id="remove" type="button" class="link">Remove from library</button>
+        <div id="game-settings">
+          <fieldset id="settings">
+            <legend>Settings</legend>
+            <label class="option"><input id="safeDiscLoader" type="checkbox"><span><strong>Copy protection fix</strong><small>SafeDiscLoader2, for some protected discs</small></span></label>
+            <div id="fullscreen">
+              <p>Fullscreen (experimental)</p>
+              <label class="option"><input type="radio" name="fullscreen" value="native"><span><strong>Native</strong><small>The game on its own</small></span></label>
+              <label class="option"><input type="radio" name="fullscreen" value="aspect"><span><strong>Aspect</strong><small>Black bars, keeps the picture's shape</small></span></label>
+              <label class="option"><input type="radio" name="fullscreen" value="stretch"><span><strong>Stretch</strong><small>Changes the screen resolution</small></span></label>
+            </div>
+          </fieldset>
+        </div>
       </div>
     </div>
+  </main>
+
+  <main id="editor" hidden>
+    <button id="cancel" type="button" class="back">← Cancel</button>
+    <h2 id="editor-title"></h2>
+    <p id="editor-note" class="muted"></p>
+    <form id="form">
+      <label class="field" for="name">Game name</label>
+      <input id="name" type="text" autocomplete="off">
+
+      <label class="field" for="exe">Game file</label>
+      <div class="row">
+        <input id="exe" type="text" readonly placeholder="No file chosen">
+        <button id="browse" type="button" class="secondary">Browse</button>
+        <button id="rescan" type="button" class="secondary">Check again</button>
+      </div>
+      <button id="others" type="button" class="link" aria-controls="candidates" hidden></button>
+      <div id="candidates" hidden></div>
+
+      <p class="field">Cover</p>
+      <div id="covers"></div>
+      <p id="covers-status" class="muted" role="status"></p>
+
+      <div id="editor-settings"></div>
+
+      <p id="form-error" role="alert" hidden></p>
+      <button id="save" type="submit" class="primary">Save</button>
+    </form>
   </main>
   </div>
 </body>

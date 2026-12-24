@@ -8,30 +8,25 @@ Download Latest: [https://github.com/zhiftyDK/forgotten-games-launcher/releases/
 
 The launcher does <strong>not</strong> include any games. You need your own disc or ISO.
 
-#### Supported games:
-
-| Game | Fullscreen options |
-|---|---|
-| Pixeline - Hotel Skrottenborg | Aspect, Stretch, Native |
-| Pixeline - i Pixieland | Native |
-| Pixeline - Magi i Pixieland | Native |
-| Pixeline - Vikingerne: Kongekampen | Native |
-| Pixeline - Drager over Pixieland | Native |
-
 #### How to use:
 
 1. Insert the game disc, or double click the ISO file to mount it.
-2. Click <strong>Install</strong> on the game.
-3. Click <strong>Play</strong>. Keep the disc inserted while you play.
+2. Click <strong>Install</strong>. The launcher looks for the installer on the disc, and you can choose another one.
+3. When the installer is done, check the name and game file, pick a cover and click <strong>Save</strong>.
+4. Click <strong>Play</strong>. Keep the disc inserted while you play.
+
+If the game is already installed, the launcher tries to find it, and you can add it straight away. Only games on CD or DVD can be added.
 
 While a game is running, the launcher hides in the tray (the arrow menu next to the clock) and comes back when you close the game.
 
-Some games ask about changing the resolution when they start. Click <strong>Yes</strong>.
+Covers come from a Bing image search for the game's name, or from a picture file of your own.
 
 #### Fixes:
 
-- <strong>Copy protection fix:</strong> Uses [SafeDiscLoader2](https://github.com/nckstwrt/SafeDiscLoader2) so the disc check works on modern Windows. SafeDisc 2 is not supported.
-- <strong>Fullscreen:</strong> Uses the [GDI Scaling Patch](https://github.com/zhiftyDK/gdi-scaling-patch).
+All fixes are off by default and can be turned on for each game. A game's own files are kept as <strong>.backup</strong> and put back when a fix is turned off.
+
+- <strong>Fullscreen (experimental):</strong> Uses the [GDI Scaling Patch](https://github.com/zhiftyDK/gdi-scaling-patch). It was made for older GDI and Director games and will not work with every game.
+- <strong>Copy protection fix:</strong> Uses [SafeDiscLoader2](https://github.com/nckstwrt/SafeDiscLoader2) so the disc check of some games works on modern Windows. SafeDisc 3 & higher is supported.
 
 #### Compile source:
 
