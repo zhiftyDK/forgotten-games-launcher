@@ -73,5 +73,5 @@ Third-party components have their own licenses. Game titles and cover art belong
 
 #### Credits:
 
-- [SafeDiscLoader2](https://github.com/nckstwrt/SafeDiscLoader2) by nckstwrt, licensed under GPL-3.0. <strong>version.dll</strong> is unchanged, and its source code is available in that repository Release v1.3.
+- [SafeDiscLoader2](https://github.com/nckstwrt/SafeDiscLoader2) by nckstwrt, licensed under GPL-3.0. <strong>version.dll</strong> is a modified build of it that fixes a crash when closing some games. The source code is available at [zhiftyDK/SafeDiscLoader2](https://github.com/zhiftyDK/SafeDiscLoader2/tree/launcher-build).
 - [MinHook](https://github.com/TsudaKageyu/minhook), used by the Fullscreen Patch
