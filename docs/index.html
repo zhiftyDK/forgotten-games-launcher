@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forgotten Games Launcher</title>
+<meta name="description" content="A simple launcher for old CD games on Windows 10 and 11.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<style>
+:root{--bg:#27262b;--panel:#1f1e23;--card:#302f35;--line:#3b3a42;--text:#f2f3f5;--muted:#a5a4ae;--accent:#5a99ec;--accent-hover:#72aaf2;--on-accent:#111216;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+.wrap{width:min(1040px,100% - 40px);margin:0 auto}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h1,h2,h3{line-height:1.15;margin:0;font-weight:600}
+h1{font-size:clamp(38px,6vw,60px);letter-spacing:-.02em}
+h2{font-size:26px;margin-bottom:28px}
+h3{font-size:16px;margin-bottom:6px}
+p{margin:0}
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.brand{display:flex;align-items:center;gap:10px;color:var(--accent);font-size:12px;line-height:1.35;text-decoration:none}
+.brand strong{display:block;color:var(--text);font-size:14px}
+header nav a{color:var(--muted);text-decoration:none;font-size:14px;margin-left:22px}
+header nav a:hover{color:var(--text)}
+.hero{display:grid;grid-template-columns:1fr 340px;gap:48px;align-items:center;padding:56px 0 72px}
+.hero p{max-width:30em;margin:20px 0 32px;color:var(--muted);font-size:18px}
+.button{display:inline-block;padding:15px 34px;border-radius:8px;background:var(--accent);color:var(--on-accent);font-weight:600;text-decoration:none}
+.button:hover{background:var(--accent-hover)}
+.hero small{display:block;margin-top:14px;color:var(--muted);font-size:13px}
+/* the disc from the logo, it spins up when you reach for the download */
+.disc{width:100%;aspect-ratio:1}
+.disc .spin{transform-origin:512px 512px;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.hero:has(.button:hover) .spin,.hero:has(.button:focus-visible) .spin{transform:rotate(540deg)}
+.shot{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px}
+section{padding-top:88px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin:0;padding:0;list-style:none;counter-reset:step}
+.steps li{counter-increment:step;border-top:2px solid var(--line);padding-top:18px;color:var(--muted)}
+.steps h3{color:var(--text)}
+.steps h3::before{content:counter(step) ". ";color:var(--accent)}
+.fixes{background:var(--panel);border-radius:12px;padding:8px 28px;margin:0}
+.fixes div{display:grid;grid-template-columns:240px 1fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.fixes div:last-child{border:0}
+.fixes dt{font-weight:600}
+.fixes dd{margin:0;color:var(--muted)}
+.need{max-width:40em;color:var(--muted)}
+.need p+p{margin-top:12px}
+footer.wrap{margin-top:88px;padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+footer p+p{margin-top:6px}
+@media (max-width:760px){
+ .hero{grid-template-columns:1fr;padding-top:32px;gap:40px}
+ .disc{max-width:220px;justify-self:center;order:-1}
+ .steps{grid-template-columns:1fr}
+ .fixes div{grid-template-columns:1fr;gap:6px}
+ header nav a{margin-left:14px}
+ .brand{white-space:nowrap}
+ header nav{white-space:nowrap}
+ header nav a+a{display:none}
+}
+@media (prefers-reduced-motion:reduce){.disc .spin{transition:none;transform:none!important}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <a class="brand" href="./"><img src="logo.svg" alt="" width="40" height="40"><span><strong>Forgotten Games</strong>Launcher</span></a>
+  <nav>
+    <a href="https://github.com/zhiftyDK/forgotten-games-launcher">GitHub</a>
+    <a href="https://zhiftydk.github.io/ForgottenGames/">Forgotten Games</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Play your old game discs again</h1>
+      <p>A simple launcher for old CD games. Insert a disc or mount an ISO, and it helps you install the game and play it.</p>
+      <a class="button" id="download" href="https://github.com/zhiftyDK/forgotten-games-launcher/releases/latest">Download for Windows</a>
+      <small id="version">Free, for Windows 10 and 11</small>
+    </div>
+    <svg class="disc" viewBox="0 0 1024 1024" aria-hidden="true">
+      <circle cx="512" cy="512" r="500" fill="#5A99EC"/>
+      <g class="spin">
+        <path d="M512 512 L712 54 A500 500 0 0 1 970 312 Z M512 512 L312 970 A500 500 0 0 1 54 712 Z" fill="#fff" opacity=".22"/>
+      </g>
+      <circle cx="512" cy="512" r="230" fill="#27262B"/>
+      <path d="M446 397 L638 512 L446 627 Z" fill="#5A99EC" stroke="#5A99EC" stroke-width="40" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <img class="shot" src="screenshot.jpg" width="920" height="634" alt="The launcher showing an inserted disc with a Play button and the game library">
+
+  <section>
+    <h2>From disc to game</h2>
+    <ol class="steps">
+      <li><h3>Insert the disc</h3><p>Use a CD, DVD or a mounted ISO. The launcher notices it by itself.</p></li>
+      <li><h3>Install the game</h3><p>It finds the installer on the disc, or the game if you already have it installed. Then pick a cover.</p></li>
+      <li><h3>Press play</h3><p>Keep the disc inserted. The launcher waits out of the way until you close the game.</p></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Fixes for older games</h2>
+    <dl class="fixes">
+      <div><dt>Scaling patch</dt><dd>Switches your screen to the game's own resolution, with black bars to keep the picture's shape. Your resolution comes back when you close the game.</dd></div>
+      <div><dt>Copy protection fix</dt><dd>Uses SafeDiscLoader2, so the disc check in some games works on modern Windows.</dd></div>
+      <div><dt>Turned on per game</dt><dd>Everything is off until you choose it. A game's own files are backed up and put back.</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Before you download</h2>
+    <div class="need">
+      <p>You need your own game discs or ISO files. No games are included.</p>
+      <p>This is an early version. It has been tested with Pixeline - Hotel Skrottenborg and Pixeline - Magi i Pixieland, and the fixes will not work with every game.</p>
+      <p>The installer is not signed, so Windows may show a warning when you run it.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Uses <a href="https://github.com/nckstwrt/SafeDiscLoader2">SafeDiscLoader2</a> (GPL-3.0) and <a href="https://github.com/zhiftyDK/fullscreen-patch">Fullscreen Patch</a> with <a href="https://github.com/TsudaKageyu/minhook">MinHook</a>.</p>
+  <p>Game titles and cover art belong to their respective owners.</p>
+</footer>
+
+<script>
+// point the button straight at the installer, the releases page stays as fallback
+fetch("https://api.github.com/repos/zhiftyDK/forgotten-games-launcher/releases/latest")
+  .then((r) => (r.ok ? r.json() : null))
+  .then((release) => {
+    const assets = release?.assets ?? [];
+    const file = assets.find((a) => a.name.endsWith(".exe")) ?? assets.find((a) => a.name.endsWith(".msi"));
+    if (!file) return;
+    document.getElementById("download").href = file.browser_download_url;
+    document.getElementById("version").textContent = `${release.tag_name}, free, for Windows 10 and 11`;
+  })
+  .catch(() => {});
+</script>
+</body>
+</html>
