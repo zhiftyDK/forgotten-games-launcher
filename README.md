@@ -25,7 +25,7 @@ Covers come from a Bing image search for the game's name, or from a picture file
 
 All fixes are off by default and can be turned on for each game. A game's own files are kept as <strong>.backup</strong> and put back when a fix is turned off.
 
-- <strong>Fullscreen (experimental):</strong> Uses the [GDI Scaling Patch](https://github.com/zhiftyDK/gdi-scaling-patch). It was made for older GDI and Director games and will not work with every game.
+- <strong>Fullscreen (experimental):</strong> <strong>Scaling patch</strong> uses the [Fullscreen Patch](https://github.com/zhiftyDK/fullscreen-patch), which switches the screen to the game's resolution while it runs. Its settings are under the arrow. It will not work with every game.
 - <strong>Copy protection fix:</strong> Uses [SafeDiscLoader2](https://github.com/nckstwrt/SafeDiscLoader2) so the disc check of some games works on modern Windows. SafeDisc 3 & higher is supported.
 
 #### Compile source:
@@ -43,8 +43,8 @@ The fixes are included in <strong>src-tauri/fixes</strong>:
 src-tauri\fixes\
     version.dll                      <- From SafeDiscLoader2
     LICENSE-SafeDiscLoader2.txt      <- License for version.dll
-    winmm-stretch.dll                <- From the GDI Scaling Patch
-    winmm-aspect.dll                 <- From the GDI Scaling Patch
+    fullscreen-patch.dll             <- winmm.dll from the Fullscreen Patch
+    LICENSE-MinHook.txt              <- License for MinHook, used by the patch
 ```
 
 Run the launcher while developing:
@@ -71,4 +71,4 @@ Third-party components have their own licenses. Game titles and cover art belong
 #### Credits:
 
 - [SafeDiscLoader2](https://github.com/nckstwrt/SafeDiscLoader2) by nckstwrt, licensed under GPL-3.0. <strong>version.dll</strong> is unchanged, and its source code is available in that repository Release v1.3.
-- [MinHook](https://github.com/TsudaKageyu/minhook), used by the Aspect patch
+- [MinHook](https://github.com/TsudaKageyu/minhook), used by the Fullscreen Patch

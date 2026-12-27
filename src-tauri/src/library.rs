@@ -198,7 +198,7 @@ pub async fn uninstall_game(app: tauri::AppHandle, id: String) -> Result<bool, S
             return Ok(false);
         }
         if let Some(game_folder) = exe.parent().filter(|f| f.is_dir()) {
-            let none = Fixes { safe_disc_loader: false, fullscreen: "native".into() };
+            let none = Fixes::default();
             apply_fixes(game_folder, &none)?;
             let _ = fs::remove_dir(game_folder);
         }

@@ -11,8 +11,8 @@
     "windows": [
       {
         "title": "forgotten-games-launcher",
-        "width": 800,
-        "height": 600
+        "width": 1200,
+        "height": 700
       }
     ],
     "security": {
@@ -21,6 +21,7 @@
   },
   "bundle": {
     "active": true,
+    "resources": ["fixes/LICENSE-SafeDiscLoader2.txt", "fixes/LICENSE-MinHook.txt"],
     "targets": "all",
     "icon": [
       "icons/32x32.png",

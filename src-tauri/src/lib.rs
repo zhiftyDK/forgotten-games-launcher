@@ -5,6 +5,7 @@ mod fixes;
 mod game;
 mod install;
 mod library;
+mod screen;
 mod system;
 mod uninstall;
 
@@ -30,11 +31,15 @@ async fn pick_exe(app: tauri::AppHandle, folder: Option<String>) -> Result<Optio
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     let args: Vec<String> = std::env::args().collect();
-    if let [_, flag, folder, safe_disc, fullscreen] = args.as_slice() {
+    if let [_, flag, folder, safe_disc, fullscreen, size, aspect, popup, log] = args.as_slice() {
         if flag == "--apply-fixes" {
             let fixes = fixes::Fixes {
                 safe_disc_loader: safe_disc == "true",
                 fullscreen: fullscreen.clone(),
+                size: size.clone(),
+                keep_aspect: aspect == "true",
+                skip_popup: popup.clone(),
+                log: log == "true",
             };
             let failed = fixes::write_fixes(Path::new(folder), &fixes).is_err();
             std::process::exit(failed.into());
@@ -53,6 +58,7 @@ pub fn run() {
         })
         .invoke_handler(tauri::generate_handler![
             pick_exe,
+            screen::list_resolutions,
             disc::detect_discs,
             find::find_game,
             install::install_game,

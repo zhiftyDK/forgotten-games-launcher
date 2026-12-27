@@ -1,7 +1,15 @@
 const $ = (id) => document.getElementById(id);
 const invoke = (command, args) => window.__TAURI__.core.invoke(command, args);
 const modes = () => document.querySelectorAll('input[name="fullscreen"]');
-const newFixes = () => ({ safeDiscLoader: false, fullscreen: "native" });
+const newFixes = () => ({
+  safeDiscLoader: false,
+  fullscreen: "native",
+  size: "auto",
+  keepAspect: true,
+  skipPopup: "auto",
+  log: false,
+});
+let resolutions = ["640x480", "800x600", "1024x768"];
 
 let games = [];
 let discs = [];
@@ -180,12 +188,40 @@ function page(name) {
 function showSettings(container, fixes) {
   $(container).append($("settings"));
   $("safeDiscLoader").checked = fixes.safeDiscLoader;
-  for (const radio of modes()) radio.checked = radio.value === fixes.fullscreen;
+  const mode = fixes.fullscreen === "native" ? "native" : "patch";
+  for (const radio of modes()) radio.checked = radio.value === mode;
+  const size = fixes.size ?? "auto";
+  const sizes = ["auto", ...resolutions];
+  if (!sizes.includes(size)) sizes.push(size);
+  $("size").replaceChildren(
+    ...sizes.map((s) => new Option(s === "auto" ? "Auto" : s.replace("x", " × "), s, false, s === size)),
+  );
+  $("keepAspect").checked = fixes.keepAspect ?? true;
+  $("skipPopup").value = fixes.skipPopup ?? "auto";
+  $("log").checked = Boolean(fixes.log);
+  expandPatch(false);
+  enablePatch();
+}
+
+function expandPatch(open) {
+  $("patch-settings").hidden = !open;
+  $("patch-toggle").setAttribute("aria-expanded", String(open));
+}
+
+// the settings only do something when the patch is picked
+function enablePatch() {
+  const off = readFixes().fullscreen !== "patch";
+  for (const control of $("patch-settings").querySelectorAll("input, select")) control.disabled = off;
+  $("patch-settings").classList.toggle("off", off);
 }
 
 const readFixes = () => ({
   safeDiscLoader: $("safeDiscLoader").checked,
   fullscreen: [...modes()].find((r) => r.checked)?.value ?? "native",
+  size: $("size").value,
+  keepAspect: $("keepAspect").checked,
+  skipPopup: $("skipPopup").value,
+  log: $("log").checked,
 });
 
 function update() {
@@ -509,6 +545,12 @@ async function start() {
   } catch (error) {
     showError(String(error));
   }
+  try {
+    const found = await invoke("list_resolutions");
+    if (found?.length) resolutions = found;
+  } catch {
+    // the short list will do
+  }
   markCurrent();
   scan();
 }
@@ -567,7 +609,14 @@ async function saveFixes() {
   await invoke("set_fixes", { id: current.id, fixes: current.fixes });
 }
 $("safeDiscLoader").addEventListener("change", saveFixes);
-for (const radio of modes()) radio.addEventListener("change", saveFixes);
+for (const radio of modes()) {
+  radio.addEventListener("change", () => {
+    enablePatch();
+    saveFixes();
+  });
+}
+for (const id of ["size", "keepAspect", "skipPopup", "log"]) $(id).addEventListener("change", saveFixes);
+$("patch-toggle").addEventListener("click", () => expandPatch($("patch-settings").hidden));
 
 document.addEventListener("keydown", (event) => {
   if (event.key !== "Escape") return;

@@ -70,8 +70,24 @@
             <div id="fullscreen">
               <p>Fullscreen (experimental)</p>
               <label class="option"><input type="radio" name="fullscreen" value="native"><span><strong>Native</strong><small>The game on its own</small></span></label>
-              <label class="option"><input type="radio" name="fullscreen" value="aspect"><span><strong>Aspect</strong><small>Black bars, keeps the picture's shape</small></span></label>
-              <label class="option"><input type="radio" name="fullscreen" value="stretch"><span><strong>Stretch</strong><small>Changes the screen resolution</small></span></label>
+              <div class="expandable">
+                <label class="option"><input type="radio" name="fullscreen" value="patch"><span><strong>Scaling patch</strong><small>Matches the screen to the game</small></span></label>
+                <button id="patch-toggle" type="button" aria-label="Scaling patch settings" aria-expanded="false" aria-controls="patch-settings">
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>
+                </button>
+              </div>
+              <div id="patch-settings" hidden>
+                <label class="field" for="size">Resolution</label>
+                <select id="size"></select>
+                <label class="field" for="skipPopup">Skip resolution pop-up</label>
+                <select id="skipPopup">
+                  <option value="auto">Auto</option>
+                  <option value="always">Always</option>
+                  <option value="never">Never</option>
+                </select>
+                <label class="check"><input id="keepAspect" type="checkbox"> Preserve aspect ratio (black bars)</label>
+                <label class="check"><input id="log" type="checkbox"> Write a log file</label>
+              </div>
             </div>
           </fieldset>
         </div>

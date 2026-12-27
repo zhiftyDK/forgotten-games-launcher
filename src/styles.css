@@ -113,3 +113,17 @@ legend, #fullscreen p { padding: 0; margin: 0 0 8px; color: var(--muted); font-s
 #covers button[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--accent); }
 #covers-status:empty { display: none; }
 #editor-settings { max-width: 460px; }
+
+/* Scaling patch settings */
+.expandable { display: flex; gap: 6px; margin-bottom: 6px; }
+.expandable .option { flex: 1; margin: 0; }
+#patch-toggle { display: grid; place-items: center; width: 44px; border: 1px solid var(--line); border-radius: 8px; background: none; color: var(--muted); }
+#patch-toggle:hover { color: var(--text); background: var(--card); }
+#patch-toggle svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; transition: transform .15s; }
+#patch-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+#patch-settings { margin-bottom: 6px; padding: 4px 14px 14px; border: 1px solid var(--line); border-radius: 8px; }
+#patch-settings.off { opacity: .55; }
+#patch-settings .field { display: block; margin: 10px 0 6px; }
+#patch-settings select { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--text); font: inherit; font-size: 14px; }
+.check { display: flex; gap: 8px; align-items: center; margin-top: 12px; font-size: 13px; }
+.check input { margin: 0; accent-color: var(--accent); }
