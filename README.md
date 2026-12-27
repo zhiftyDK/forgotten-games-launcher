@@ -1,4 +1,7 @@
-## Forgotten Games Launcher
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="logo-dark.svg">
+  <img alt="Forgotten Games Launcher" src="logo-light.svg" height="64">
+</picture>
 
 A simple launcher for old CD games on Windows 10 and 11. Insert a disc or mount an ISO, and the launcher finds the game, installs it and starts it with the fixes it needs.
 
