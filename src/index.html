@@ -67,6 +67,11 @@
           <fieldset id="settings">
             <legend>Settings</legend>
             <label class="option"><input id="safeDiscLoader" type="checkbox"><span><strong>Copy protection fix</strong><small>SafeDiscLoader2, for some protected discs</small></span></label>
+            <div id="runtime" role="status" hidden>
+              <p>The copy protection fix needs Microsoft's Visual C++ Redistributable (x86), and it isn't installed on this computer. Without it, games show an error about a missing MSVCP140.dll or VCRUNTIME140.dll.</p>
+              <button id="runtime-download" type="button" class="secondary">Download from Microsoft</button>
+              <small>Run the downloaded file to install it. This message disappears when it's done.</small>
+            </div>
             <div id="fullscreen">
               <p>Fullscreen (experimental)</p>
               <label class="option"><input type="radio" name="fullscreen" value="native"><span><strong>Native</strong><small>The game on its own</small></span></label>

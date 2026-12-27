@@ -59,6 +59,7 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             pick_exe,
             screen::list_resolutions,
+            system::missing_vc_runtime,
             disc::detect_discs,
             find::find_game,
             install::install_game,

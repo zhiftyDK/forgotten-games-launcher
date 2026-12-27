@@ -10,6 +10,7 @@ const newFixes = () => ({
   log: false,
 });
 let resolutions = ["640x480", "800x600", "1024x768"];
+let runtimeMissing = false;
 
 let games = [];
 let discs = [];
@@ -201,6 +202,22 @@ function showSettings(container, fixes) {
   $("log").checked = Boolean(fixes.log);
   expandPatch(false);
   enablePatch();
+  checkRuntime();
+}
+
+// only matters when the copy protection fix is on
+function showRuntime() {
+  $("runtime").hidden = !(runtimeMissing && $("safeDiscLoader").checked);
+}
+
+async function checkRuntime() {
+  showRuntime();
+  try {
+    runtimeMissing = await invoke("missing_vc_runtime");
+  } catch {
+    runtimeMissing = false;
+  }
+  showRuntime();
 }
 
 function expandPatch(open) {
@@ -608,7 +625,15 @@ async function saveFixes() {
   current.fixes = readFixes();
   await invoke("set_fixes", { id: current.id, fixes: current.fixes });
 }
-$("safeDiscLoader").addEventListener("change", saveFixes);
+$("safeDiscLoader").addEventListener("change", () => {
+  saveFixes();
+  checkRuntime();
+});
+$("runtime-download").addEventListener("click", () =>
+  window.__TAURI__.opener?.openUrl("https://aka.ms/vc14/vc_redist.x86.exe"),
+);
+// they might have just installed it
+window.addEventListener("focus", checkRuntime);
 for (const radio of modes()) {
   radio.addEventListener("change", () => {
     enablePatch();
