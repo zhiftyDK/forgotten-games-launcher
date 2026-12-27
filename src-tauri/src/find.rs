@@ -16,14 +16,14 @@ const COMMON: [&str; 12] = [
     "autorun.exe", "projector.exe", "app.exe", "config.exe", "update.exe",
 ];
 
-fn is_helper(file: &str) -> bool {
+pub fn is_helper(file: &str) -> bool {
     ["setup", "install", "autorun", "unins", "unvise", "unwise", "dxsetup", "directx", "redist",
      "acrobat", "acrord", "quicktime", "ar500", "ar505", "dotnet", "codec"]
         .iter()
         .any(|w| file.contains(w))
 }
 
-fn walk(folder: &Path, depth: u32, budget: &mut u32, visit: &mut impl FnMut(&Path, u64)) {
+pub fn walk(folder: &Path, depth: u32, budget: &mut u32, visit: &mut impl FnMut(&Path, u64)) {
     let Ok(entries) = fs::read_dir(folder) else { return };
     for entry in entries.flatten() {
         if *budget == 0 {
@@ -176,7 +176,7 @@ pub fn search(root: &str, label: &str) -> Detected {
 
     let mut files = Vec::new();
     let drive = std::env::var("SystemDrive").map(|d| PathBuf::from(d + "\\")).ok();
-    let folders = [(env_path("ProgramFiles(x86)", ""), 4), (env_path("ProgramFiles", ""), 4), (drive, 3)];
+    let folders = [(env_path("ProgramFiles(x86)", ""), 4), (env_path("ProgramFiles", ""), 4), (drive, 3), (crate::copy::games_folder(), 4)];
     for (folder, depth) in folders {
         let Some(folder) = folder else { continue };
         walk(&folder, depth, &mut 150_000, &mut |path, size| {

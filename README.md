@@ -16,7 +16,9 @@ The launcher does <strong>not</strong> include any games. You need your own disc
 1. Insert the game disc, or double click the ISO file to mount it.
 2. Click <strong>Install</strong>. The launcher looks for the installer on the disc, and you can choose another one.
 3. When the installer is done, check the name and game file, pick a cover and click <strong>Save</strong>.
-4. Click <strong>Play</strong>. Keep the disc inserted while you play.
+4. Click <strong>Play</strong>. Keep the disc inserted while you play. Some games also run without it, using <strong>Start anyway</strong>.
+
+Some old discs have an installer that no longer runs on modern Windows. <strong>Install</strong> then copies the game to <strong>%LOCALAPPDATA%\Forgotten Games</strong> instead. This works when the game is not packed inside the installer.
 
 If the game is already installed, the launcher tries to find it, and you can add it straight away. Only games on CD or DVD can be added.
 

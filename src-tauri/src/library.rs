@@ -174,6 +174,20 @@ pub async fn uninstall_game(app: tauri::AppHandle, id: String) -> Result<bool, S
     let dialog = app.clone();
     let gone = tauri::async_runtime::spawn_blocking(move || {
         let exe = PathBuf::from(&game.exe);
+        // games we copied from the disc have no uninstaller, their folder is just deleted
+        if let Some(copied) = crate::copy::copied_folder(&exe) {
+            let confirmed = dialog
+                .dialog()
+                .message(format!("Uninstall “{}”? Saved games in its folder are deleted too.", game.title))
+                .title("Uninstall game")
+                .buttons(MessageDialogButtons::OkCancelCustom("Uninstall".into(), "Cancel".into()))
+                .blocking_show();
+            if confirmed {
+                fs::remove_dir_all(&copied)
+                    .map_err(|e| format!("Could not delete the game. Is it still running? ({e})"))?;
+            }
+            return Ok(confirmed);
+        }
         let Some(command) = uninstall::command_for(&exe, game.uninstall.as_deref()) else {
             let _ = std::process::Command::new("explorer").arg("ms-settings:appsfeatures").spawn();
             return Err("No uninstaller was found. Remove the game in the Windows settings.".to_string());

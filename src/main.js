@@ -262,6 +262,16 @@ function update() {
     (needsDisc
       ? current.installed ? "Installed. Insert the disc to play." : "Insert the disc to install."
       : "");
+  // some games run fine without their disc
+  if (needsDisc && current.installed && !working) {
+    const anyway = document.createElement("button");
+    anyway.type = "button";
+    anyway.className = "link";
+    anyway.textContent = "Start anyway";
+    anyway.disabled = busy !== null;
+    anyway.addEventListener("click", play);
+    $("status").append(" ", anyway);
+  }
 }
 
 function show(game) {

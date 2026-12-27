@@ -217,6 +217,10 @@ pub async fn install_game(path: String, root: String, label: String) -> Result<D
         if !installer.is_file() {
             return Err("The installer was not found.".to_string());
         }
+        if crate::copy::cannot_run(&installer) {
+            *BEFORE.lock().map_err(|e| e.to_string())? = None;
+            return crate::copy::copy_game(Path::new(&root), &installer, &label);
+        }
         let before = snapshot();
         run_installer(&installer)?;
         let mut found = detect(&before);

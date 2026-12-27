@@ -1,3 +1,4 @@
+mod copy;
 mod covers;
 mod disc;
 mod find;
